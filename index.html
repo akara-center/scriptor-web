@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scriptor</title>
+<link rel="icon" href="./scriptor-icon.png" type="image/png">
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;background:#f4f5f1;color:#1c2923}body{margin:0}main{max-width:760px;margin:auto;padding:48px 20px}h1{font-size:clamp(2.5rem,7vw,4.6rem);letter-spacing:-.06em;margin:0 0 26px}.brand{display:flex;align-items:center;gap:16px;margin-bottom:26px}.brand h1{margin:0}.brand img{width:56px;height:56px;border-radius:14px}h2{font-size:1.16rem}section{padding:22px;margin:16px 0;background:white;border:1px solid #dbe3dc;border-radius:16px}label{display:block;font-weight:600;margin:0 0 12px}input,select,textarea,button{font:inherit}input:not([type=checkbox]),select,textarea{box-sizing:border-box;width:100%;padding:10px;margin-top:5px;border:1px solid #a9b7ad;border-radius:7px;background:#fff;color:inherit}textarea{resize:vertical;min-height:95px}button{border:0;border-radius:8px;padding:10px 15px;background:#214b3d;color:#fff;cursor:pointer;margin:4px 8px 4px 0}button.secondary{color:#214b3d;background:#e5ede6}button:disabled{opacity:.55;cursor:default}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.muted{color:#53645a;font-size:.94rem}.error{color:#a32621}details{margin:8px 0 16px}summary{cursor:pointer}a{color:#175841}ul{padding-left:20px}progress{width:100%;accent-color:#214b3d}p{line-height:1.55}button:focus-visible,textarea:focus-visible{outline:3px solid #739f87}dialog{border:1px solid #a9b7ad;border-radius:12px}
+</style>
+</head>
+<body><main>
+<header class="brand"><img src="./scriptor-icon.png" width="56" height="56" alt=""><h1>Scriptor</h1></header>
+<section>
+<div class="grid">
+<label>Профіль<select id="profile"><option value="session">Клієнтська сесія</option><option value="lesson">Навчальний матеріал</option></select></label>
+<label>Обробка<select id="mode"><option value="local">Локальне очищення</option><option value="manual">Ручна передача в ChatGPT</option></select></label>
+<label>Готовий документ<select id="format"><option value="md">Markdown (.md)</option><option value="docx">Word (.docx)</option><option value="docs">Google Docs</option></select></label>
+</div>
+<p class="muted">Локальне очищення працює у браузері. Для розмітки реплік і тем обери ручну передачу в ChatGPT.</p>
+<label>Файли транскриптів <input id="files" type="file" accept=".txt,.srt,.vtt" multiple></label>
+<details>
+<summary>Вставити текст із «Показати транскрипт»</summary>
+<p class="muted">На YouTube відкрий опис відео → «Показати транскрипт». Скопіюй текст разом із мітками часу або завантаж TXT через <a href="./scriptor-chrome.zip" download>розширення Scriptor для Chrome</a>.</p>
+<label>Текст <textarea id="paste"></textarea></label>
+<label>Назва відео <input id="title"></label>
+<label>Посилання на відео (для переходів до сумнівних місць) <input id="source" type="url"></label>
+</details>
+<details id="google">
+<summary>Google Docs</summary>
+<p class="muted">Встав посилання на Google-документ. Прямий імпорт потребує одноразового підключення Google. Можна також завантажити з Google Docs TXT або вставити текст.</p>
+<label>Посилання на документ <input id="doc-url" type="url" placeholder="https://docs.google.com/document/d/…"></label>
+<button id="import-doc" class="secondary">Імпортувати Google Docs</button>
+<label>Папка із транскриптами <input id="drive-folder" type="url"></label>
+<button id="import-folder" class="secondary">Обробити з папки Диска</button>
+<p class="muted" id="folder-status" role="status">У чергу потраплять TXT, SRT, VTT і Google Docs безпосередньо з обраної папки.</p>
+<details>
+<summary>Підключення Google</summary>
+<label>OAuth Client ID <input id="google-client" placeholder="…apps.googleusercontent.com"></label>
+<button id="connect-google" class="secondary">Підключити Google</button>
+<p class="muted" id="google-status" role="status">Google ще не підключено.</p>
+</details>
+</details>
+<label id="pause-label">Позначати проміжки від <input id="pause" type="number" min="1" max="600" value="3"> секунд, якщо джерело містить початок і кінець субтитрів</label>
+<button id="start">Додати в чергу</button>
+<button id="resume" class="secondary" hidden>Продовжити</button>
+</section>
+<section id="work" hidden>
+<h2>Обробка</h2>
+<p id="status" role="status"></p><progress id="progress" max="1" value="0"></progress>
+<div id="manual" hidden>
+<p class="muted">Скопіюй запит у ChatGPT. Встав отриманий JSON нижче. Частини зберігаються в цій вкладці до готового документа.</p>
+<button id="copy" class="secondary">Скопіювати запит</button>
+<label>Запит <textarea id="prompt" readonly></textarea></label>
+<label>Відповідь ChatGPT <textarea id="answer"></textarea></label>
+<button id="apply">Прийняти відповідь</button>
+</div>
+</section>
+<section id="output" hidden><h2>Готові документи</h2><ul id="results"></ul></section>
+</main><script type="module" src="./app.js"></script></body></html>
