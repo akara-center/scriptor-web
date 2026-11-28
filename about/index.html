@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scriptor — оформлення готових транскриптів</title>
+<meta name="description" content="Scriptor оформлює готові транскрипти сесій, лекцій і вебінарів. Замість суцільної розшифровки отримай документ, до якого зручно повертатися.">
+<meta name="theme-color" content="#15221e">
+<link rel="icon" href="../scriptor-icon.png" type="image/png">
+<style>
+:root{color-scheme:dark;--bg:#15221e;--deep:#101b18;--panel:#1b2b25;--line:#3a4d43;--ink:#f4f4ea;--muted:#b6c6ba;--accent:#ccedaa;--paper:#f1eee2;--paper-ink:#23392d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+img{display:block}
+.wrap{width:min(1184px,calc(100% - 88px));margin-inline:auto}
+.skip{position:absolute;top:8px;left:8px;translate:0 -180%;z-index:2;background:var(--deep);padding:8px 14px}
+.skip:focus{translate:0}
+.header{border-bottom:1px solid var(--line)}
+.header .wrap{min-height:79px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:inline-flex;align-items:center;gap:11px;font-size:1.26rem;font-weight:700;letter-spacing:-.035em}
+.logo img{width:33px;height:33px;border-radius:7px}
+.nav{display:flex;gap:26px;color:var(--muted);font-size:.9rem;font-weight:550}
+.nav a:hover,.footer a:hover{color:var(--accent)}
+.hero{background:radial-gradient(ellipse at 88% 22%,#283c30 0%,transparent 57%)}
+.hero .wrap{display:grid;grid-template-columns:1fr .94fr;align-items:center;gap:clamp(28px,6vw,88px);padding-block:clamp(72px,9vw,128px)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.03;letter-spacing:-.055em;text-wrap:balance}
+h1{font-size:clamp(3.2rem,6vw,5.45rem)}
+h1 em{display:block;color:var(--accent);font-style:normal}
+h2{font-size:clamp(2.45rem,4.4vw,4.05rem)}
+h3{font-size:1.18rem;line-height:1.25;letter-spacing:-.02em}
+.lede{margin-top:23px;color:var(--muted);font-size:clamp(1rem,1.5vw,1.17rem);max-width:47ch}
+.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:30px}
+.button{min-height:49px;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:10px 17px;border:1px solid #829587;border-radius:7px;font-size:.95rem;font-weight:700;transition:background .18s,color .18s,border-color .18s}
+.button:hover{background:#2d4438;border-color:var(--accent)}
+.primary{color:#17251a;background:var(--accent);border-color:var(--accent)}
+.primary:hover{color:#17251a;background:#e0f6cc}
+.arrow{font-size:1.02rem;line-height:1}
+figure{margin:0;min-width:0}
+.sample{padding:clamp(15px,2.2vw,26px);background:#101c18;border:1px solid #43594b;border-radius:13px;box-shadow:0 24px 68px #0b14114d}
+.sample blockquote{margin:0}
+.sample-old{padding:4px 4px 16px;color:#c2d0c5;font-size:clamp(.81rem,1.1vw,.94rem)}
+.sample-label{display:block;margin-bottom:10px;font-size:.72rem;font-weight:740;letter-spacing:.09em;text-transform:uppercase}
+.raw-line{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.raw-line+.raw-line{margin-top:5px}
+.time{color:#abc0af;font-variant-numeric:tabular-nums;font-family:ui-monospace,monospace}
+.sample-new{padding:clamp(15px,2.6vw,26px);background:var(--paper);color:var(--paper-ink);border-radius:7px;font-size:clamp(.86rem,1.2vw,1.02rem)}
+.sample-new .sample-label{color:#506353}
+.sample-new h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(1.55rem,2.5vw,2.12rem);letter-spacing:-.04em;margin:5px 0 12px}
+.sample-new p+p{margin-top:8px}
+figcaption{margin-top:11px;color:var(--muted);font-size:.78rem}
+section{scroll-margin-top:24px}
+.section{border-top:1px solid var(--line);padding-block:clamp(52px,8vw,96px)}
+.problem .wrap{display:grid;grid-template-columns:.8fr 1fr;gap:clamp(25px,8vw,105px);align-items:start}
+.problem p{font-size:clamp(1rem,1.5vw,1.16rem);color:var(--muted);max-width:56ch}
+.problem p+p{margin-top:14px}
+.workflow{background:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:27px;background:var(--line);border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.grid article{background:var(--panel);padding:clamp(19px,3vw,32px)}
+.grid article p,.profiles p{margin-top:10px;color:var(--muted);max-width:51ch}
+.profiles{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,55px);margin-top:28px}
+.profiles article{border-top:1px solid var(--line);padding-top:17px}
+.note{margin-top:25px;color:var(--muted);font-size:.9rem;max-width:75ch}
+.contact{background:var(--panel)}
+.contact .wrap{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+.contact p{margin-top:14px;color:var(--muted);max-width:51ch}
+.contact .actions{margin-top:0}
+.footer{padding-block:20px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.footer .wrap{display:flex;justify-content:space-between;gap:18px}
+@media(max-width:920px){.wrap{width:calc(100% - 56px)}.hero .wrap{gap:26px}.contact .wrap{grid-template-columns:1fr}}
+@media(max-width:720px){.wrap{width:calc(100% - 36px)}.header .wrap{min-height:66px}.nav{gap:13px}.nav a:first-child{display:none}.hero .wrap,.problem .wrap,.grid,.profiles{grid-template-columns:1fr}.hero .wrap{padding-block:54px;gap:32px}.hero h1{font-size:clamp(2.9rem,10vw,4rem)}.lede{margin-top:17px}.actions{margin-top:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">До основного вмісту</a>
+<header class="header" id="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Scriptor, на початок"><img src="../scriptor-icon.png" alt="" width="33" height="33">Scriptor</a>
+    <nav class="nav" aria-label="Розділи сторінки"><a href="#example">Приклад</a><a href="#workflow">Як працює</a><a href="#contact">Контакт</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="headline">
+    <div class="wrap">
+      <div>
+        <h1 id="headline">З транскрипту <em>в робочий документ</em></h1>
+        <p class="lede">Scriptor прибирає службові таймкоди й оформлює готовий текст сесії, лекції чи вебінару. Збережи його у Word, Markdown або Google Docs, щоб швидко знайти потрібний фрагмент, коли повернешся до матеріалу.</p>
+        <div class="actions">
+          <a class="button primary" href="https://t.me/Katherine_Derkach?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%2C%20%D0%9A%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%BE%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B8%D0%B4%D0%B1%D0%B0%D1%82%D0%B8%20Scriptor.">Хочу придбати <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="button" href="https://t.me/Katherine_Derkach?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%2C%20%D0%9A%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%BE%21%20%D0%9C%D0%B0%D1%8E%20%D0%BF%D0%B8%D1%82%D0%B0%D0%BD%D0%BD%D1%8F%20%D0%BF%D1%80%D0%BE%20Scriptor.">Задати питання <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure id="example">
+        <div class="sample">
+          <blockquote class="sample-old">
+            <span class="sample-label">Вихідний транскрипт</span>
+            <p class="raw-line"><span class="time">12:08</span><span>Що хочеш змінити цього тижня?</span></p>
+            <p class="raw-line"><span class="time">12:14</span><span>Хочу передати команді частину рішень.</span></p>
+          </blockquote>
+          <blockquote class="sample-new">
+            <span class="sample-label">Документ після розмітки</span>
+            <h3>Робоча сесія</h3>
+            <p><strong>Коуч.</strong> Що хочеш змінити цього тижня?</p>
+            <p><strong>Клієнт.</strong> Хочу передати команді частину рішень.</p>
+          </blockquote>
+        </div>
+        <figcaption>Умовний приклад із режиму ручної розмітки</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="section problem" aria-labelledby="problem-title">
+    <div class="wrap">
+      <h2 id="problem-title">Коли текст уже є, а читати його важко</h2>
+      <div>
+        <p>У суцільній розшифровці фрази губляться між таймкодами й обривками рядків. Щоб повернутися до рішення з клієнтської сесії або знайти пояснення з лекції, спочатку доводиться вручну чистити й перечитувати текст.</p>
+        <p>Scriptor бере на себе технічне очищення та експорт. Коли потрібна глибша розмітка, він ділить довгий текст на частини, готує запити для ChatGPT і збирає розмітку в один документ.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section workflow" id="workflow" aria-labelledby="workflow-title">
+    <div class="wrap">
+      <h2 id="workflow-title">Як працює Scriptor</h2>
+      <div class="grid">
+        <article><h3>Додай транскрипт</h3><p>Завантаж TXT, SRT чи VTT, встав готовий текст із YouTube або імпортуй Google Docs після підключення Диска.</p></article>
+        <article><h3>Обери обробку</h3><p>Локальне очищення відбувається в браузері. Для розмітки спікерів або тем ти переносиш підготовлені запити й відповіді між Scriptor і ChatGPT.</p></article>
+        <article><h3>Збережи документ</h3><p>Завантаж Word або Markdown. Підключення Google Диска також дає змогу створити документ прямо в Google Docs.</p></article>
+      </div>
+      <p class="note">Початковий матеріал — готовий текст або субтитри. Для аудіо чи відео спершу отримай транскрипт.</p>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="profiles-title">
+    <div class="wrap">
+      <h2 id="profiles-title">Що зручно отримати на виході</h2>
+      <div class="profiles">
+        <article><h3>Для клієнтської сесії</h3><p>Репліки можна розділити за спікерами й позначити сумнівні місця. Формулювання учасників зберігаються дослівно.</p></article>
+        <article><h3>Для лекції чи вебінару</h3><p>У режимі розмітки матеріал можна поділити на теми та додати зміст із переходами, щоб відкривати потрібний розділ прямо з документа.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div><h2 id="contact-title">Придбання Scriptor</h2><p>Напиши Катерині Деркач у Telegram, щоб уточнити деталі або домовитися про придбання.</p></div>
+      <div class="actions">
+        <a class="button primary" href="https://t.me/Katherine_Derkach?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%2C%20%D0%9A%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%BE%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B8%D0%B4%D0%B1%D0%B0%D1%82%D0%B8%20Scriptor.">Хочу придбати <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="button" href="https://t.me/Katherine_Derkach?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%2C%20%D0%9A%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%BE%21%20%D0%9C%D0%B0%D1%8E%20%D0%BF%D0%B8%D1%82%D0%B0%D0%BD%D0%BD%D1%8F%20%D0%BF%D1%80%D0%BE%20Scriptor.">Задати питання <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap"><span>Scriptor</span><a href="#top">На початок ↑</a></div></footer>
+</body>
+</html>
